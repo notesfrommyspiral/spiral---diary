@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spiral Diary</title>
+<style>
+body {
+background-color: #fdf6f0;
+font-family: 'Georgia', serif;
+text-align: center;
+padding: 50px;
+color: #3e3e3e;
+}
+h1 {
+font-size: 2.5rem;
+color: #b76e79;
+}
+.diary-box {
+background: #fffaf6;
+border: 2px dashed #b76e79;
+border-radius: 10px;
+padding: 30px;
+max-width: 600px;
+margin: auto;
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+button {
+margin: 10px;
+padding: 12px 20px;
+border: none;
+border-radius: 5px;
+background-color: #ffe0d6;
+color: #5e3b3b;
+font-weight: bold;
+cursor: pointer;
+}
+button:hover {
+background-color: #fcbfb2;
+}
+.response {
+margin-top: 20px;
+font-style: italic;
+color: #6b4e4e;
+}
+</style>
+</head>
+<body>
+
+<h1>📓 My Spiral Diary</h1>
+
+<div class="diary-box">
+<p>Feeling a spiral coming on? Pick a path:</p>
+<button onclick="newSpiral()">Add New Spiral</button>
+<button onclick="checkStatus()">Emotional Status</button>
+<button onclick="getAdvice()">Ask the Spiral Council</button>
+<button onclick="panic()">Panic Button</button>
+
+<div class="response" id="responseBox"></div>
+</div>
+
+<script>
+const spirals = [
+"Claire glittered a to-do list. She's overwhelmed, but it sparkles.",
+"Maggie scheduled a breakdown for 3:15 PM sharp.",
+"Annie cried into her oat milk. Then apologized to the oat.",
+];
+
+const statusUpdates = [
+"Spiraling softly.",
+"Functioning… but emotionally flammable.",
+"Currently romanticizing avoidance.",
+"98% okay, 2% feral.",
+];
+
+const advice = [
+"Maggie says: 'Make a list. Then another. Then micromanage your feelings.'",
+"Claire says: 'Add glitter. If it still hurts, add stickers.'",
+"Annie says: 'It’s okay to rest. You’re not lazy. You’re buffering.'",
+];
+
+function newSpiral() {
+const random = spirals[Math.floor(Math.random() * spirals.length)];
+document.getElementById("responseBox").innerText = "🌀 " + random;
+}
+
+function checkStatus() {
+const random = statusUpdates[Math.floor(Math.random() * statusUpdates.length)];
+document.getElementById("responseBox").innerText = "📊 Status: " + random;
+}
+
+function getAdvice() {
+const random = advice[Math.floor(Math.random() * advice.length)];
+document.getElementById("responseBox").innerText = "💡 " + random;
+}
+
+function panic() {
+document.getElementById("responseBox").innerText = "🚨 Panic activated. Please spiral responsibly.";
+}
+</script>
+
+</body>
+</html> 
